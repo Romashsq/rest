@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+
+  body {
+    @apply bg-shell text-deep font-sans antialiased;
+  }
+
+  ::selection { @apply bg-ocean text-shell; }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-shell; }
+  ::-webkit-scrollbar-thumb { @apply bg-ocean/40 rounded-full; }
+}
+
+@layer components {
+  .section-title {
+    @apply font-display text-4xl md:text-5xl text-ocean leading-tight;
+  }
+  .section-label {
+    @apply font-sans text-xs tracking-[0.3em] uppercase text-coral font-medium;
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-8 py-4 bg-ocean text-shell font-sans text-sm tracking-widest uppercase hover:bg-deep transition-all duration-300;
+  }
+  .btn-outline {
+    @apply inline-flex items-center gap-2 px-8 py-4 border border-ocean text-ocean font-sans text-sm tracking-widest uppercase hover:bg-ocean hover:text-shell transition-all duration-300;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-8 py-4 border border-shell/30 text-shell font-sans text-sm tracking-widest uppercase hover:bg-shell/10 transition-all duration-300;
+  }
+  .card-hover {
+    @apply transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl;
+  }
+}
+
+@layer utilities {
+  .text-shadow    { text-shadow: 0 2px 20px rgba(0,0,0,0.4); }
+  .text-shadow-sm { text-shadow: 0 1px 8px rgba(0,0,0,0.3); }
+}
+
+/* ── Animations ── */
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes waveFloat {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+@keyframes suggestPulse {
+  0%, 100% { opacity: 0.6; }
+  50%       { opacity: 1; }
+}
+@keyframes toastProgress {
+  from { width: 100%; }
+  to   { width: 0%; }
+}
+
+.animate-fade-up   { animation: fadeUp 0.8s ease forwards; }
+.animate-fade-in   { animation: fadeIn 1s ease forwards; }
+.animate-wave-float{ animation: waveFloat 4s ease-in-out infinite; }
+
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-500 { animation-delay: 0.5s; }
+.delay-700 { animation-delay: 0.7s; }
+
+/* ── Scroll reveal ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
